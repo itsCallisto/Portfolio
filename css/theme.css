@@ -1,0 +1,92 @@
+/* Section colors. Shared Tailwind colors are in js/tailwind-config.js. */
+:root {
+  --about-title: #30412f;
+  --about-text: #2f3027;
+  --vault-glow: #855124;
+  --vault-accent: #f4ca86;
+  --radar-glow: #205747;
+  --radar-accent: #8fe3bf;
+  --skills-mint: #abdfb7;
+  --skills-gold: #eec585;
+  --space-bg: #101931;
+  --pixel-font: WorkbenchPixel, monospace;
+}
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] { display: none !important; }
+
+
+    .voxel-shadow { box-shadow: 3px 3px 0px #30312C; }
+
+    .voxel-shadow-sm { box-shadow: 2px 2px 0px #30312C; }
+
+    .voxel-shadow-primary { box-shadow: 3px 3px 0px #900C15; }
+
+    .voxel-inset { box-shadow: inset 2px 2px 0px #DCDAD3; }
+
+
+    @keyframes slotPop {
+      0% { transform: scale(0.88); }
+
+      65% { transform: scale(1.06); }
+
+      100% { transform: scale(1); }
+
+    }
+
+    .animate-slot-pop {
+      animation: slotPop 160ms cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+    }
+
+
+    @keyframes toastSlideIn {
+      0% { transform: translateY(-16px); opacity: 0; }
+
+      100% { transform: translateY(0); opacity: 1; }
+
+    }
+
+    .animate-toast-in {
+      animation: toastSlideIn 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+
+    @keyframes pixelBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+
+      100% { transform: translate(var(--tx, 0px), var(--ty, -24px)) scale(0.4); opacity: 0; }
+
+    }
+
+    .xp-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      animation: pixelBurst 520ms cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+    }
+
+
+    @keyframes biomeEnter {
+      0% { transform: translateY(10px); opacity: 0; }
+
+      100% { transform: translateY(0); opacity: 1; }
+
+    }
+
+    .animate-biome-enter {
+      animation: biomeEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+  

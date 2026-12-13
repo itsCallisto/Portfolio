@@ -1,0 +1,16 @@
+
+#atlas{background:#dedfc9}
+.pin{font-size:clamp(10px,1vw,14px);padding:7px 9px}
+.pin[data-destination=contact]{margin-top:-18px}
+.pin[data-destination=skills]{margin-left:-65px}
+.pin[data-destination=advancements]{margin-left:52px}
+.pin[data-destination=about]{margin-left:-46px}
+.pin[data-destination=projects]{margin-left:22px}
+
+@media(max-width:600px){.pin[data-destination=skills]{margin-left:-45px}
+.pin[data-destination=advancements]{margin-left:23px}
+.pin[data-destination=about]{margin-left:-20px}
+.pin[data-destination=contact]{margin-top:-25px}
+.pin{min-height:32px}
+}
+

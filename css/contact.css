@@ -1,0 +1,23 @@
+
+#chat-actions,#chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+#chat-actions:empty,#chat-suggestions:empty{display:none}
+
+#chat-actions button,#chat-suggestions button,#chat-actions a,#chat-log button{color:#ebefd9;background:#384b39;padding:7px 11px;font:15px monospace;border:1px solid #829273}
+
+#chat-log p{white-space:pre-wrap;overflow-wrap:anywhere}
+#chat-log a{text-decoration:underline}
+
+#whisper-msg{min-width:0}
+#whisper-form :disabled{opacity:.55}
+
+.mail-flight{font-size:24px;color:#ebd294;animation:post-letter .95s both}
+
+@keyframes post-letter{0%{transform:translateY(7px);opacity:0}
+35%{opacity:1;transform:translateY(0)}
+100%{opacity:0;transform:translate(48px,-36px) rotate(-16deg)}
+}
+
+@media(prefers-reduced-motion:reduce){.mail-flight{animation:none}
+}
+

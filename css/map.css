@@ -1,0 +1,31 @@
+
+#atlas{min-height:100svh;display:grid;align-content:center;justify-items:center;background:#e1e4ce;color:#2c3829;padding:24px 10px;overflow:hidden}
+
+.map-name{text-align:center;z-index:1}
+.map-name small,#map-title,.pin,#map-return{font-family:var(--pixel-font)}
+.map-name small{color:#556144}
+.map-name h1{font-size:clamp(26px,5vw,61px);line-height:1.17;margin:8px 0}
+.map-name p{font:15px/1.5 Arial,sans-serif}
+
+#map-field{position:relative;width:min(100%,820px,94vh);isolation:isolate}
+#map-world{width:100%;display:block;transform:translate(var(--dx,0px),var(--dy,0px));transition:transform .18s ease-out}
+.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);padding:9px 12px;border:2px solid #443c30;background:#fff3d7;color:#302e26;font-size:clamp(11px,1.4vw,16px);line-height:1.1;box-shadow:3px 4px #766b50;cursor:pointer}
+.pin:after{content:'';position:absolute;left:48%;top:100%;height:10px;width:5px;background:#64543b}
+.pin:hover,.pin:focus-visible{background:#425b40;color:white}
+.pin.charging:before{content:'';position:absolute;inset:auto 0 0;height:3px;background:#dbb85e;transform-origin:left;animation:enterSign .7s linear forwards}
+@keyframes enterSign{from{transform:scaleX(0)}
+to{transform:scaleX(1)}
+}
+
+#map-return{display:block;background:#e6e6d3;color:#354331;padding:8px 16px;font-size:13px}
+body:has(#atlas:not([hidden])) [data-stitch-vh],body:has(#atlas:not([hidden])) #replay-arrival{display:none!important}
+
+@media(max-width:540px){#map-field{width:100%}
+.pin{padding:10px 6px}
+.map-name p{max-width:30ch;margin:auto}
+}
+
+@media(prefers-reduced-motion:reduce){#map-world{transform:none}
+.pin.charging:before{animation:none}
+}
+

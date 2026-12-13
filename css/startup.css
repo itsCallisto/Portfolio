@@ -1,0 +1,9 @@
+
+html.starting{background:#1e3029}
+
+html.starting body{visibility:hidden}
+
+html.starting #loader[open]{visibility:visible}
+
+#loader #loadinfo{font-family:WorkbenchPixel,monospace}
+

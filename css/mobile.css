@@ -1,0 +1,127 @@
+
+@media(max-width:767px),(max-height:500px) and (pointer:coarse){
+body{margin:0}
+
+body [data-stitch-vh],body.camp-ready [data-stitch-vh]{position:fixed;inset:0;min-height:0;height:100dvh;overflow:auto;display:block;padding:0;border:0;background:#f5f1e6;overscroll-behavior:contain}
+
+body [data-stitch-vh] header,body.camp-ready [data-stitch-vh] header{position:sticky;top:0;background:#ece7d9;z-index:25;padding:env(safe-area-inset-top) 0 0}
+
+header>div:first-child{padding:6px 10px;min-height:54px;gap:6px}
+
+header>div:first-child>div:first-child,header>div:first-child>div:nth-child(2),#btn-achievements,header [role=tablist]+div{display:none}
+
+header>div:first-child>div:last-child{margin-left:auto}
+
+body #map-return,body.camp-ready #map-return{position:fixed;left:10px;right:auto;top:calc(6px + env(safe-area-inset-top));z-index:45;min-height:44px;font-size:12px;padding:6px 9px}
+
+#btn-reset-bench{min-height:44px;font-size:13px}
+
+header nav,header nav>div{padding:0 4px 4px;width:100%}
+
+header [role=tablist]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:3px}
+
+header .waypoint-tab{padding:4px 0;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:none}
+
+header .waypoint-tab span:last-child{font:600 11px Arial,sans-serif}
+
+header .waypoint-tab span:first-child{font-size:18px}
+
+header [data-section=advancements] span:last-child{font-size:0}
+
+header [data-section=advancements] span:last-child:after{content:"Awards";font:600 11px Arial,sans-serif}
+
+[data-stitch-vh] main{width:100%;padding:12px 10px calc(34px + env(safe-area-inset-bottom));min-width:0}
+
+#atlas .map-name,body.camp-ready #atlas .map-name{top:calc(10px + env(safe-area-inset-top));left:10px}
+
+#atlas .map-name p{display:none}
+
+body.camp-ready #map-field{bottom:calc(18px + env(safe-area-inset-bottom));width:100%;gap:7px}
+
+body.camp-ready #map-field .pin{min-height:44px;padding:8px 11px;font-size:12px}
+
+body.camp-ready #replay-arrival{display:none}
+
+#section-about .island-banner{display:grid;grid-template-columns:35% 65%;align-items:center}
+
+#section-about .avatar-stage{min-height:185px;transform:scale(.77)}
+
+#section-about .avatar-bubble{transform:translateX(-50%);white-space:nowrap}
+
+#section-about #island-book{min-width:42px;min-height:42px;transform:translate(-10px,-8px)}
+
+#section-about .about-content{grid-template-columns:1fr;gap:13px}
+
+#section-about .bio-links a,#section-about summary{min-height:44px;display:block;padding:10px 0}
+
+#section-projects .vault-stage{grid-template-columns:100%}
+
+#section-projects #vault-model{height:clamp(185px,31dvh,300px);grid-row:1}
+
+#section-projects .vault-copy{padding:10px 16px 16px}
+
+#section-projects .vault-copy h1{font-size:clamp(23px,6.5vw,32px);margin:8px 0;overflow-wrap:normal}
+
+.vault-nav button,.vault-links a,#skill-filters button,#learning button,#award-list button,#section-contact button{min-height:44px}
+
+.vault-links a{display:inline-flex;align-items:center}
+
+#section-skills{padding:12px}
+
+#section-skills #skill-shelf{grid-template-columns:1fr}
+
+#section-skills #skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+#skill-grid button{overflow-wrap:anywhere;font-size:12px}
+
+#skill-detail{scroll-margin:120px 0 20px}
+
+#trophies{padding:12px}
+
+#space-stage{height:clamp(180px,28dvh,295px)}
+
+#award-list button{font-size:13px}
+
+#section-contact>div{display:flex;flex-direction:column;gap:14px}
+
+#section-contact>div>div{padding:14px;min-width:0;overflow-wrap:anywhere}
+
+#section-contact>div>div:last-child{order:-1}
+
+#section-contact h3{font-size:16px}
+
+#section-contact h3+span{display:none}
+
+#chat-log{min-height:145px;max-height:clamp(160px,32dvh,300px)!important;padding:10px}
+
+#whisper-form{display:flex;flex-wrap:wrap;flex-direction:row;gap:6px}
+
+#whisper-msg{font-size:16px;width:100%;flex:1 1 155px;min-height:46px;scroll-margin-bottom:80px}
+
+#whisper-form button{padding:8px 10px;font-size:12px}
+
+#chat-actions a{padding:12px}
+
+
+header>div:first-child{display:flex;justify-content:flex-end;align-items:center}
+
+header .waypoint-tab{min-width:0;align-items:center}
+
+#map-return[hidden]{display:none!important}
+
+#whisper-msg{min-width:0}
+
+#section-contact #whisper-form{flex-direction:column;align-items:stretch}
+
+#section-contact #whisper-msg{flex:0 0 auto}
+
+#chat-log{overflow-wrap:anywhere;overflow-y:auto}
+
+@media(max-height:500px){body.camp-ready [data-stitch-vh] header{position:relative}
+body.camp-ready #map-return{position:fixed;top:auto;bottom:5px}
+body.camp-ready [data-stitch-vh] main{padding-bottom:65px}
+#atlas .map-name small{display:none}
+}
+
+}
+

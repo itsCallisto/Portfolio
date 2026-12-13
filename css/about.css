@@ -1,0 +1,47 @@
+
+#section-about .about-content{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;color:var(--about-text);font:16px/1.55 Arial,sans-serif}
+
+#section-about .about-content .tile{padding:clamp(16px,2vw,26px);min-width:0}
+
+#section-about .about-content :is(h1,h2){margin:0 0 16px;font-size:clamp(20px,2.2vw,28px);color:var(--about-title)}
+
+#section-about .about-content dl{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;margin:0}
+
+#section-about .about-content dt,#section-about .journey time{color:#694a33;font:700 14px/1.65 monospace}
+
+#section-about .about-content dd{margin:0;overflow-wrap:anywhere}
+
+#section-about .bio-links{display:flex;gap:10px 18px;flex-wrap:wrap;border-top:1px solid #cfc6ac;padding-top:14px;margin-top:18px}
+
+#section-about .about-content a{color:#354d33;font-weight:600;text-underline-offset:4px}
+
+#section-about summary{cursor:pointer;list-style:none;font-weight:bold;padding:10px 0}
+
+#section-about summary::-webkit-details-marker{display:none}
+
+#section-about summary:focus-visible{outline:2px solid #805334;outline-offset:2px}
+
+#section-about summary:after{content:'+';float:right;color:#84512c}
+
+#section-about details[open]>summary:after{content:'−'}
+
+#section-about details:not([open]) .long-label,#section-about details[open] .short-label{display:none}
+
+#section-about .journey{margin-left:6px;border-left:2px solid #a9a683;padding-left:19px}
+
+#section-about .journey summary{position:relative}
+
+#section-about .journey time{display:inline-block;min-width:68px}
+
+#section-about .journey summary:before{content:'';position:absolute;left:-26px;top:17px;width:12px;height:12px;background:#e3dab8;border:2px solid #536047}
+
+#section-about .journey details[open] summary:before,#section-about .journey summary:hover:before{background:#677e44;box-shadow:0 0 0 3px #d6dcba}
+
+#section-about .journey details[open]{padding-bottom:12px}
+
+#section-about .journey p{margin:0 0 6px}
+
+@media(max-width:750px){#section-about .about-content{grid-template-columns:1fr}
+#section-about .journey time{display:block}
+}
+

@@ -1,0 +1,12 @@
+
+@property --glow{syntax:"<color>";inherits:true;initial-value:#855124}
+
+@property --accent{syntax:"<color>";inherits:true;initial-value:#f4ca86}
+
+#section-projects{transition:--glow .78s ease-in-out,--accent .78s ease-in-out}
+
+#section-projects .vault-stage{overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){#section-projects{transition:none}
+}
+

@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en" class="starting"><head><link rel="stylesheet" href="css/startup.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashutosh Singh · Developer workbench</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;family=Silkscreen:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
+<script src="data/projects.js"></script>
+<script src="data/profile.js"></script>
+<script src="data/skills.js"></script>
+<script src="data/achievements.js"></script><link rel="stylesheet" href="css/animations.css"><!-- Silkscreen font license
+Copyright 2001 The Silkscreen Project Authors (https://github.com/googlefonts/silkscreen)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--><link rel="stylesheet" href="css/workbench.css"><link rel="stylesheet" href="css/map.css"><link rel="stylesheet" href="css/pins.css"><link rel="stylesheet" href="css/campsite.css"><link rel="stylesheet" href="css/map-title.css"><link rel="stylesheet" href="css/projects.css"><link rel="stylesheet" href="css/transitions.css"><link rel="stylesheet" href="css/about.css"><link rel="stylesheet" href="css/contact.css"><link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <!-- Achievement Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-gutter-sm pointer-events-none">
+    <!-- COMPONENT: toast-success -->
+    <div id="achievement-toast" role="status" aria-live="polite" data-component-id="toast-success" data-component-type="toast" data-component-variant="success" hidden class="pointer-events-auto inline-flex items-center gap-gutter-md px-gutter-md py-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface border-2 border-light-on-surface rounded voxel-shadow-primary animate-toast-in">
+      <span class="inline-flex items-center justify-center w-8 h-8 bg-torch-gold text-on-torch-gold rounded-sm border border-light-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+      </span>
+      <div class="flex flex-col">
+        <span id="toast-title" class="font-headline text-label-lg text-light-inverse-on-surface" data-design-text-token="label-lg">Achievement unlocked!</span>
+        <span id="toast-desc" class="font-body text-body-md text-light-inverse-on-surface" data-design-text-token="body-md">Crafted Voxel Engine Core (+120 XP)</span>
+      </div>
+      <button id="toast-dismiss" type="button" aria-label="Dismiss feedback" class="ml-gutter-sm text-light-inverse-on-surface hover:opacity-75">
+        <span class="material-symbols-outlined text-[18px]">close</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="camp-view"></div><span id="camp-hint" hidden></span><section id="atlas" aria-labelledby="map-title"><div class="map-name"><small>itsCallisto</small><h1 id="map-title">Ashutosh Singh</h1><p>Hover to explore. Click or tap to enter.</p></div><div id="map-field"><canvas id="map-world" width="840" height="640" aria-label="Floating voxel workshop"></canvas><button class="pin" style="--x:31.5%;--y:44.2%" data-destination="about" data-hint="Meet Ashutosh">About</button><button class="pin" style="--x:46.7%;--y:66.5%" data-destination="projects" data-hint="Open the project chest">Projects</button><button class="pin" style="--x:41.1%;--y:39.3%" data-destination="skills" data-hint="Inspect the toolkit">Skills</button><button class="pin" style="--x:66.4%;--y:51.9%" data-destination="advancements" data-hint="Visit the trophy shelf">Achievements</button><button class="pin" style="--x:46.5%;--y:33.5%" data-destination="contact" data-hint="Enter the server chat">Contact</button></div></section><button id="map-return" hidden>↖ Workshop map</button><!-- Main Root Container -->
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top HUD Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-low border-b-2 border-light-inverse-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+
+        <!-- Player Identity -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded border-2 border-light-inverse-surface overflow-hidden bg-light-surface-container-highest voxel-shadow-sm shrink-0">
+            <img src="assets/images/portrait.png" alt="Ashutosh Singh voxel portrait" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">itsCallisto</h1>
+              <!-- COMPONENT: badge-status -->
+              <span id="hud-level-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-xp-emerald text-on-xp-emerald border border-light-inverse-surface rounded-sm font-label text-label-md tabular-nums">
+                <span data-design-text-token="label-md">DEV</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ashutosh Singh — Backend developer</p>
+          </div>
+        </div>
+
+        <!-- Center XP Progress Bar -->
+        <div class="flex-1 max-w-sm min-w-[240px] flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Exploration</span>
+            <span id="xp-readout" class="font-label text-label-md text-xp-emerald tabular-nums" data-design-text-token="label-md">420 / 500 XP</span>
+          </div>
+          <div class="relative h-4 w-full bg-light-surface-container-highest border-2 border-light-inverse-surface rounded-sm overflow-hidden voxel-inset">
+            <div id="xp-bar-fill" class="h-full w-full bg-xp-emerald origin-left transition-transform duration-xp-fill ease-xp-fill" style="transform: scaleX(0.84);"></div>
+            <!-- Stepped pixel tick overlay -->
+            <div class="absolute inset-0 grid grid-cols-10 pointer-events-none">
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div class="border-r border-light-inverse-surface/20"></div>
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right HUD Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-achievements" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded voxel-shadow-sm hover:bg-light-surface-container-high active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-transform duration-press-snap ease-press-snap">
+            <span class="material-symbols-outlined text-[18px] text-torch-gold" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+            <span id="achievement-count" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">3 / 6 Achievements</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-reset-bench" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-on-surface border-2 border-light-inverse-surface rounded voxel-shadow-sm hover:bg-light-surface-container-high active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-transform duration-press-snap ease-press-snap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span class="font-headline text-label-lg" data-design-text-token="label-lg">Résumé</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Biome Waypoint Fast-Travel Nav -->
+      <nav aria-label="Portfolio sections" class="border-t-2 border-light-outline-variant bg-light-surface-container">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist">
+            <button type="button" role="tab" aria-selected="false" data-section="about" class="waypoint-tab relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-light-inverse-surface rounded-sm font-headline text-label-lg hover:bg-light-surface-container-high transition-transform duration-press-snap active:translate-y-[1px]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">About</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" data-section="projects" class="waypoint-tab relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary border-2 border-light-inverse-surface rounded-sm font-headline text-label-lg voxel-shadow-sm transition-transform duration-press-snap active:translate-y-[1px]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_view</span>
+              <span data-design-text-token="label-lg">Projects</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-section="skills" class="waypoint-tab relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-light-inverse-surface rounded-sm font-headline text-label-lg hover:bg-light-surface-container-high transition-transform duration-press-snap active:translate-y-[1px]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">construction</span>
+              <span data-design-text-token="label-lg">Skills</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-section="advancements" class="waypoint-tab relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-light-inverse-surface rounded-sm font-headline text-label-lg hover:bg-light-surface-container-high transition-transform duration-press-snap active:translate-y-[1px]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emoji_events</span>
+              <span data-design-text-token="label-lg">Achievements</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-section="contact" class="waypoint-tab relative inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-light-inverse-surface rounded-sm font-headline text-label-lg hover:bg-light-surface-container-high transition-transform duration-press-snap active:translate-y-[1px]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">mail</span>
+              <span data-design-text-token="label-lg">Contact</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="world-coords" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">XYZ: 64 / 64 / -12 • Workbench</span>
+            <span id="biome-progress-badge" class="px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary border border-light-inverse-surface rounded-sm font-label text-label-md tabular-nums" data-design-text-token="label-md">1/5 Biomes</span>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Workbench Content -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- SECTION: PROJECTS (Interactive Workbench) -->
+      <section id="section-projects" class="biome-section" hidden>
+<div class="vault-stage"><div class="vault-copy" aria-live="polite">
+<small id="vault-count"></small><h1 id="vault-title"></h1><p id="vault-summary"></p><p id="vault-tools"></p>
+<div class="vault-links"><button id="btn-inspect-blueprint" aria-expanded="false" aria-controls="vault-detail">Explore project</button><a id="vault-source">GitHub ↗</a><a id="vault-demo" hidden>Live demo ↗</a></div></div>
+<button id="vault-model" aria-label="Inspect 3D object or drag to rotate"><span>Inspect project</span></button></div>
+<div class="vault-nav"><button id="vault-prev">← Previous</button><span id="vault-type"></span><button id="vault-next">Next →</button></div>
+<div id="vault-detail" hidden><h2>Architecture</h2><p id="vault-flow"></p><h2>Engineering notes</h2><p id="vault-note"></p></div></section><!-- End #section-projects -->
+
+      <section id="section-about" class="biome-section" hidden><figure class="island-banner"><div class="avatar-stage" role="img" aria-label="A block-built developer in a teal jacket waves hello"><div class="avatar-bubble" aria-hidden="true"><span lang="en">Hello!</span><span lang="fr">Bonjour !</span><span lang="es">¡Hola!</span></div><div class="avatar-floor"></div><div class="avatar-model"><span class="cub head" style="--w:48px;--h:45px;--d:40px;--c:#a86e4b;left:29px;top:4px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub hair" style="--w:50px;--h:14px;--d:42px;--c:#392e2d;left:28px;top:1px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub fringe" style="--w:15px;--h:8px;--d:4px;--c:#392e2d;left:58px;top:14px;transform:translateZ(20px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub visor" style="--w:36px;--h:9px;--d:4px;--c:#303b3a;left:35px;top:24px;transform:translateZ(21px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub lens" style="--w:10px;--h:4px;--d:2px;--c:#8fbab3;left:38px;top:26px;transform:translateZ(24px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub torso" style="--w:44px;--h:52px;--d:29px;--c:#356862;left:31px;top:51px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub pocket" style="--w:13px;--h:11px;--d:3px;--c:#88a49a;left:57px;top:69px;transform:translateZ(15px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub leg" style="--w:19px;--h:40px;--d:21px;--c:#41434a;left:32px;top:103px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub leg" style="--w:19px;--h:40px;--d:21px;--c:#41434a;left:55px;top:103px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub shoe" style="--w:20px;--h:8px;--d:27px;--c:#342e2a;left:31px;top:140px;transform:translateZ(2px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub shoe" style="--w:20px;--h:8px;--d:27px;--c:#342e2a;left:55px;top:140px;transform:translateZ(2px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="arm rest"><span class="cub " style="--w:15px;--h:23px;--d:18px;--c:#356862;left:0px;top:0px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub " style="--w:13px;--h:22px;--d:15px;--c:#a86e4b;left:1px;top:22px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span></span><span class="arm wave"><span class="cub " style="--w:15px;--h:23px;--d:18px;--c:#356862;left:0px;top:0px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span><span class="cub " style="--w:13px;--h:22px;--d:15px;--c:#a86e4b;left:1px;top:22px;transform:translateZ(0px)"><i class="front"></i><i class="back"></i><i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i></span></span></div></div><div class="island-art"><canvas id="island-view" width="840" height="640" aria-label="Isometric grass island with an oak desk, monitor, trees and a ledger"></canvas><button id="island-book" aria-label="Select the ledger on the desk" title="Open Banking Ledger"></button></div></figure>
+<div class="about-content"></div></section><section id="section-skills" class="biome-section" hidden>
+<link rel="stylesheet" href="css/skills.css">
+<h1>Skill inventory</h1>
+<div id="skill-filters" role="group" aria-label="Filter skills"></div>
+<div id="skill-shelf">
+<div id="skill-orbit"><div id="tech-cube" aria-hidden="true"></div><small>Drag to change category</small></div>
+<div id="skill-grid" role="group" aria-label="Technologies"></div>
+</div>
+<div id="skill-detail" aria-live="polite"></div>
+<h2>Currently learning</h2><div id="learning"></div>
+<script src="js/skills.js"></script></section><section id="section-advancements" class="biome-section" hidden>
+<link rel="stylesheet" href="css/achievements.css">
+<div id="trophies"><h1>NASA Space Apps Challenge</h1>
+<div id="space-stage"><div id="award-toast" role="status" hidden></div></div>
+<div id="award-list"></div>
+<div id="award-info" aria-live="polite"><h2>Trophy room</h2>Select a trophy to inspect it.</div>
+
+</div>
+</section><section id="section-contact" hidden aria-label="Multiplayer Chat Contact" class="biome-section flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left Column: Server Status & Slash Commands -->
+          <div class="lg:col-span-4 bg-light-surface-container-low border-2 border-light-inverse-surface rounded p-gutter-lg voxel-shadow flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-secondary" data-design-text-token="label-md">SERVER • X:256 Z:16</span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-xp-emerald text-on-xp-emerald rounded-sm font-label text-label-sm">20.0 TPS</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Multiplayer Chat</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Type /message to write to Ashutosh. Review your message before sending.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-headline text-label-lg text-light-primary" data-design-text-token="label-lg">Direct Email</span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md"><a href="mailto:as7732761@gmail.com">as7732761@gmail.com</a></span>
+              </div>
+              <div class="bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-headline text-label-lg text-light-secondary" data-design-text-token="label-lg">Developer profiles</span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md"><a href="https://github.com/itsCallisto">GitHub ↗</a> · <a href="https://linkedin.com/in/ashutosh-singh-0a012a315">LinkedIn ↗</a></span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t-2 border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">QUICK COMMANDS</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <button type="button" data-chat-cmd="/message" class="chat-cmd-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">/message</button><button type="button" data-chat-cmd="/hire" class="chat-cmd-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">/hire</button><button type="button" data-chat-cmd="/help" class="chat-cmd-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">/help</button>
+                <button type="button" data-chat-cmd="/email" class="chat-cmd-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">/email</button>
+                <button type="button" data-chat-cmd="/ping" class="chat-cmd-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border-2 border-light-inverse-surface rounded-sm font-label text-label-md text-light-on-surface hover:bg-light-surface-container-high">/ping</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Minecraft Multiplayer Chat Box -->
+          <div class="lg:col-span-8 bg-light-inverse-surface text-light-inverse-on-surface border-2 border-light-on-surface rounded p-gutter-lg voxel-shadow flex flex-col justify-between gap-gutter-md">
+            <!-- Chat Header -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-light-outline">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-xp-emerald">forum</span>
+                <h3 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Overworld Server Chat</h3>
+              </div>
+              <span class="font-label text-label-md text-light-inverse-on-surface tabular-nums" data-design-text-token="label-md">Player: Visitor</span>
+            </div>
+
+            <!-- Chat Message Log -->
+            <div id="chat-log" role="log" aria-live="polite" style="max-height:320px;overflow:auto;color:#e9eedf" class="bg-dark-surface-container-lowest border-2 border-light-outline rounded-sm p-gutter-md min-h-[220px] flex flex-col gap-gutter-sm font-label text-label-md"><p>[Server] Welcome to Ashutosh’s workbench. Type /message to begin or /help for commands. Use Tab to complete and ↑ ↓ for history.</p></div>
+<!-- Chat Input Bar -->
+            <div id="chat-actions"></div><div id="chat-suggestions"></div><label id="contact-prompt" for="whisper-msg">visitor@workbench:~ $</label><form id="whisper-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              
+              <input id="whisper-msg" type="text" required placeholder="Type a message or /command..." aria-label="Chat message" class="flex-1 px-gutter-md py-gutter-sm bg-dark-surface-container-lowest border-2 border-light-outline rounded-sm font-label text-label-md text-light-inverse-on-surface placeholder:text-light-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary focus:border-dark-primary">
+              <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-light-inverse-on-surface rounded-sm font-headline text-label-lg hover:bg-light-primary-container active:translate-y-[1px] transition-transform duration-press-snap shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Continue</span>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section></main></div><script src="js/about.js"></script><script src="js/projects.js"></script><script src="js/navigation.js"></script><dialog id="loader" aria-label="Building workshop"><div id="stagebox"><canvas id="world" width="840" height="640" aria-label="Voxel workshop assembling"></canvas></div><div id="loadinfo">Building workshop…<div id="segments" aria-hidden="true"></div></div><button id="skipIntro" autofocus>Skip intro</button></dialog><button id="replay-arrival" type="button">Replay intro</button><script src="js/intro.js"></script><script src="js/contact.js"></script><script src="assets/models/camp.js"></script><script src="js/loading.js"></script><script src="js/campsite.bundle.js" onerror="finishCampsiteLoading()"></script><script src="js/vault.bundle.js"></script><script src="js/achievements.bundle.js"></script><script src="js/mobile.js"></script></body></html>

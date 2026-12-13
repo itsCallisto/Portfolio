@@ -1,0 +1,28 @@
+
+#camp-view{position:fixed;inset:0;z-index:0;visibility:hidden;background:#242d27}
+#camp-view.ready{visibility:visible}
+#camp-view canvas{width:100%;height:100%;display:block}
+#camp-hint{position:fixed;z-index:5;pointer-events:none;padding:5px 12px;background:#20281f;color:#f3eed5;border:1px solid #998762;font:15px WorkbenchPixel,monospace}
+
+.camp-ready #atlas{position:fixed;inset:0;display:block;background:transparent;pointer-events:none;padding:22px}
+.camp-ready #atlas[hidden]{display:none}
+.camp-ready .map-name{text-align:left;color:#f7efd6}
+.camp-ready .map-name h1{font-size:clamp(20px,3vw,30px);margin:0}
+.camp-ready .map-name p{font-size:13px;margin:5px 0}
+.camp-ready #map-field{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;pointer-events:auto}
+.camp-ready #map-world{display:none}
+.camp-ready .pin{position:static!important;transform:none;margin:0!important}
+.camp-ready .pin:after{display:none}
+
+.camp-ready [data-stitch-vh]{position:fixed;z-index:2;inset:5vh max(4vw,calc((100vw - 1024px)/2));background:#f4f0e3;border:4px solid #425040;min-height:0;overflow:auto;box-shadow:0 0 0 100vmax #121a1580}
+.camp-ready [data-stitch-vh] header{position:static}
+.camp-ready #map-return{position:fixed;z-index:4;right:max(5vw,calc((100vw - 990px)/2));top:2vh;border:2px solid #343d30}
+.camp-ready #replay-arrival{position:fixed;z-index:3;bottom:0;left:10px}
+
+@media(max-width:650px){.camp-ready [data-stitch-vh]{inset:0;padding-top:44px}
+.camp-ready #map-return{top:5px;right:8px}
+.camp-ready #map-field{bottom:30px}
+.camp-ready .map-name p{max-width:32ch}
+.camp-ready #replay-arrival{display:none}
+}
+

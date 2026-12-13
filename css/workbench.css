@@ -1,0 +1,33 @@
+
+@font-face{font-family:WorkbenchPixel;src:url(../assets/fonts/Silkscreen.ttf) format('truetype');font-display:swap;font-weight:400}
+
+#section-about .tile h1,#section-about .tile h2,#section-about .tile small,#section-about .avatar-bubble{font-family:var(--pixel-font);font-weight:400;letter-spacing:-.04em}
+
+#section-about .tile h1{font-size:clamp(25px,3.6vw,42px);line-height:1.18;margin:.4em 0;color:var(--about-title)}
+
+#section-about .tile h2{font-size:clamp(19px,2.4vw,27px)}
+
+#section-about:not([hidden]) .tile{animation:tile-settle .25s ease-out backwards}
+
+#section-about:not([hidden]) .tile:nth-child(2){animation-delay:80ms}
+
+@keyframes tile-settle{from{opacity:.45;transform:translateY(6px)}
+}
+
+#chat-log{background-color:#18231d;background-image:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff04 3px 4px);font:15px/1.65 Consolas,monospace;border-left:4px solid #7eac80;overflow-wrap:anywhere}
+
+#chat-log .server-prefix{color:#a6daa8}
+#chat-log a{color:#d5edb5}
+
+#contact-prompt{font:14px/1.4 Consolas,monospace;color:#b9dbb4;display:flex;align-items:center;gap:8px}
+
+#contact-prompt:after{content:'';width:8px;height:13px;background:#a6d09c;animation:block-blink 1.3s step-end infinite}
+
+@keyframes block-blink{50%{opacity:0}
+}
+
+#whisper-msg:focus-visible{outline:2px solid #b4d799;outline-offset:2px}
+
+@media(prefers-reduced-motion:reduce){#contact-prompt:after,#section-about:not([hidden]) .tile{animation:none!important}
+}
+
