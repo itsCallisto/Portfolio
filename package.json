@@ -5,7 +5,9 @@
     "start": "node --env-file-if-exists=.env server/contact-server.cjs",
     "dev": "node --env-file-if-exists=.env server/dev.cjs",
     "build": "node build.cjs",
-    "test": "node server/check.cjs"
+    "test": "node server/check.cjs",
+    "admin": "node admin/server.cjs",
+    "test:admin": "node admin/check.cjs"
   },
   "devDependencies": {
     "three": "0.180.0",

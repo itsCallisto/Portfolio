@@ -39,7 +39,7 @@ block(6.6,2.6,.22,1.25,1,.95,'8e816b');block(6.91,2.84,1.17,.59,.54,.14,'685740'
 pieces.sort((a,b)=>(a.x+a.w/2+a.y+a.d/2+a.z+a.h/2)-(b.x+b.w/2+b.y+b.d/2+b.z+b.h/2));
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill()}
 
-const loader=document.querySelector('#loader'),skipIntro=document.querySelector('#skipIntro');
+const loader=document.querySelector('#loader');
 const segments=Array.from({length:8},()=>document.querySelector('#segments').appendChild(document.createElement('i')));
 let loading=false, introStart,frame,pulling=false;
 function finish(){
@@ -79,7 +79,7 @@ function paint(ms){
 
 function tick(now){if(!loading)return;paint(now);if(!pulling)frame=requestAnimationFrame(tick)}
 function play(){if(loading||still.matches)return;loading=true;pulling=false;introStart=undefined;loader.showModal();frame=requestAnimationFrame(tick)}
-skipIntro.onclick=finish;loader.oncancel=e=>{e.preventDefault();finish()};still.addEventListener('change',()=>{if(still.matches)finish()});
+loader.oncancel=e=>{e.preventDefault();finish()};still.addEventListener('change',()=>{if(still.matches)finish()});
 document.querySelector('#replay-arrival').onclick=play;
 
 
@@ -94,7 +94,7 @@ function resume(){cancelAnimationFrame(ambient);drawIsland(performance.now())}
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;resume()}).observe(banner);
 document.addEventListener('visibilitychange',resume);still.addEventListener('change',resume);
 loader.addEventListener('close',resume);
-function chooseBook(){location.hash='projects';openSection('projects');selectProject('ledger');document.querySelector('#btn-inspect-blueprint').click()}
+function chooseBook(){location.hash='projects';openSection('projects');if(!keys.length)return;selectProject(keys[0]);document.querySelector('#btn-inspect-blueprint').click()}
 
 document.querySelector('#island-book').onclick=chooseBook;
 

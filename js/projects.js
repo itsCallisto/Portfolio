@@ -1,7 +1,7 @@
 
 const $=id=>document.getElementById(id);
 
-let active='ledger';const visited=new Set();
+let active=Object.keys(catalog)[0];const visited=new Set();
 const vault=$('section-projects');
 
 function setInspection(open){
@@ -10,20 +10,30 @@ function setInspection(open){
  $('btn-inspect-blueprint').setAttribute('aria-expanded',String(open));
 }
 function selectProject(key){
- active=key;vault.dataset.item=key;setInspection(false);
+ if(!Object.hasOwn(catalog,key)){
+  if(!keys.length){
+   vault.querySelector('.vault-stage').hidden=true;
+   vault.querySelector('.vault-nav').hidden=true;
+   const empty=document.createElement('p');empty.textContent='No projects on display yet.';empty.style.padding='2rem';vault.append(empty);
+  }
+  return;
+ }
+ active=key;vault.dataset.item=catalog[key].model==='radar'?'brand':'ledger';setInspection(false);
  const item=catalog[key];const [category,flow,note]=notes[key];
  $('vault-count').textContent=String(keys.indexOf(key)+1).padStart(2,'0')+' / '+String(keys.length).padStart(2,'0');
  $('vault-title').textContent=item.title;$('vault-type').textContent=category;
  $('vault-tools').textContent=item.tech.join(' · ');$('vault-summary').textContent=item.desc;
  $('vault-flow').textContent=flow;$('vault-note').textContent=note;
- $('vault-source').href='https://github.com/itsCallisto/'+item.repo;
+ $('vault-source').hidden=!item.repo;
+ $('vault-source').href='https://github.com/'+(item.repo.includes('/')?'':'itsCallisto/')+item.repo;
  const demo=$('vault-demo'),setting=window.portfolioDemos?.[key];demo.hidden=true;demo.removeAttribute('href');
  if(setting?.enabled===true){try{const u=new URL(setting.url);if(u.protocol==='https:'&&!u.username&&!u.password){demo.href=u.href;demo.hidden=false}}catch{}}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)vault.querySelector('.vault-copy').animate([{opacity:.2,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260});
 }
 $('btn-inspect-blueprint').onclick=()=>setInspection(!vault.classList.contains('inspecting'));
 const keys=Object.keys(catalog);
-function cycle(step=1){selectProject(keys[(keys.indexOf(active)+step+keys.length)%keys.length])}
+for(const id of ['vault-prev','vault-next'])$(id).disabled=keys.length<2;
+function cycle(step=1){if(keys.length<2)return;selectProject(keys[(keys.indexOf(active)+step+keys.length)%keys.length])}
 $('vault-prev').onclick=()=>cycle(-1);$('vault-next').onclick=()=>cycle();
 document.addEventListener('keydown',e=>{if(!vault.hidden&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey)cycle(e.key==='ArrowLeft'?-1:1)});
 // A single wheel gesture advances one exhibit. Let visitors scroll through expanded notes.

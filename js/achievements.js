@@ -3,11 +3,13 @@ const byId=id=>document.getElementById(id);
 const stage=byId('space-stage'),buttons=[...byId('award-list').children],toast=byId('award-toast');
 // awards comes from data/achievements.js
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const slotFor=i=>awards[i]?.[2]==='cup'?1:0;
+const slots=[0,1].map(slot=>awards.map((_,i)=>i).filter(i=>slotFor(i)===slot));
 let selected=-1,unlock=0,timer;
 function select(i){
- selected=i;unlock=performance.now();
+ selected=slotFor(i);unlock=performance.now();
  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
- const heading=document.createElement('h2');heading.textContent=awards[i][0];
+ const heading=document.createElement('h2');heading.textContent=(trophyHeading==='Achievements' && achievementRows[i].event ? achievementRows[i].event+' · ' : '')+awards[i][0];
  byId('award-info').replaceChildren(heading,awards[i][1]);
  toast.textContent='Achievement unlocked · '+awards[i][0];toast.hidden=false;
  clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,1800);
@@ -28,9 +30,9 @@ function build(){
  const sun=new T.DirectionalLight(0xffedcc,3);sun.position.set(5,8,6);scene.add(sun);
  const edge=new T.DirectionalLight(0x96caff,3);edge.position.set(-5,2,-3);scene.add(edge);
  const objects=[0,1].map(i=>{
-  const stand=group(scene,(i-.5)*6,-1.75);
+  const stand=group(scene,(i-.5)*6,-1.75);stand.visible=slots[i].length>0;
   for(let j=0;j<3;j++)box(stand,0,j*.15,0,2.6-j*.3,.15,2.2-j*.3,[0x293956,gold,0x425779][j]);
-  const g=group(scene,(i-.5)*6);g.userData.index=i;return g
+  const g=group(scene,(i-.5)*6);g.visible=stand.visible;g.userData.index=i;return g
  });
  const [nomination,cup]=objects;
  const earth=group(nomination),medals=group(nomination,0,-.72,1.15);
@@ -65,9 +67,12 @@ function build(){
  function hit(e){
   const rect=renderer.domElement.getBoundingClientRect();
   ray.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2),camera);
-  let obj=ray.intersectObjects(objects,true)[0]?.object;
+  let obj=ray.intersectObjects(objects.filter(g=>g.visible),true)[0]?.object;
   while(obj&&obj.userData.index===undefined)obj=obj.parent;
-  return obj?.userData.index
+  if(!obj)return;
+  const list=slots[obj.userData.index];
+  const current=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  return list[(list.indexOf(current)+1)%list.length]
  }
  stage.onclick=e=>{const i=hit(e);if(i!==undefined)select(i)};
  stage.onpointermove=e=>stage.style.cursor=hit(e)===undefined?'default':'pointer';
@@ -75,7 +80,7 @@ function build(){
   const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
   renderer.setSize(w,h,false);const half=Math.max(6,3.15*w/h);
   camera.left=-half;camera.right=half;camera.top=half*h/w;camera.bottom=-camera.top;camera.updateProjectionMatrix();
-  objects.forEach((g,i)=>{g.position.x=(i-.5)*half;g.userData.x=g.position.x});
+  objects.forEach((g,i)=>{g.position.x=slots.every(s=>s.length)?(i-.5)*half:0;g.userData.x=g.position.x});
   scene.children.filter(g=>g.isGroup&&g.position.y===-1.75).forEach((g,i)=>g.position.x=objects[i].position.x)
  }
  new ResizeObserver(resize).observe(stage);resize();

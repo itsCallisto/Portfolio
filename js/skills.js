@@ -13,7 +13,7 @@ function inspectSkill(skill,button){
  const title=document.createElement('strong'),status=document.createElement('small'),body=document.createElement('p');
  title.textContent=name;status.textContent=categories[group]+' · '+(studying.includes(skill)?'Learning':project?'Applied':'Familiar');
  body.textContent=description;detail.replaceChildren(title,status,body);
- if(project){
+ if(project&&Object.hasOwn(catalog,project)){
   const link=document.createElement('a');link.href='#projects';
   link.textContent='Explore '+catalog[project].title+' →';
   link.onclick=()=>{selectProject(project);openSection('projects');document.getElementById('vault-title').scrollIntoView({block:'center'})};detail.append(link)
@@ -30,7 +30,8 @@ function selectCategory(index){
  cube.style.transform='rotateX(-13deg) rotateY(-18deg) rotateY('+(-y)+'deg) rotateX('+(-x)+'deg)';
  Array.from(filters.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
  const list=skills.filter(item=>!index||item[2]===index);
- grid.replaceChildren(...list.map(slot));inspectSkill(list[0],grid.firstChild)
+ grid.replaceChildren(...list.map(slot));
+ if(list.length)inspectSkill(list[0],grid.firstChild);else detail.textContent='No skills in this category yet.'
 }
 categories.forEach((label,i)=>{
  const face=document.createElement('span'),[x,y]=angles[i];
@@ -46,5 +47,6 @@ orbit.onpointerup=e=>{
  if(origin===undefined||!e.isPrimary)return;
  const direction=e.clientX-origin>20?-1:1;origin=undefined;selectCategory((category+direction+categories.length)%categories.length)
 };
+if(!studying.length){learning.previousElementSibling.hidden=true;learning.hidden=true}
 selectCategory(0)
 })();

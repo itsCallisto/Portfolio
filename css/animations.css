@@ -15,7 +15,7 @@
 #segments i{width:14px;height:8px;background:#48564b}
 #segments i.lit{background:#c3cf83}
 
-#skipIntro{position:absolute;top:18px;right:20px;background:transparent;color:#fff;text-decoration:underline}
+
 
 body:has(#loader[open]){overflow:hidden}
 

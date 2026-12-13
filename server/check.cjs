@@ -22,7 +22,7 @@ async function check(){
    writeHead(status,headers){assert.equal(status,200,p);assert(headers['Content-Type'])},end(body){assert.deepEqual(body,fs.readFileSync(p));resolve()}
   }));
  }
- for(const url of ['/.env','/server/contact-server.cjs','/api/contact']){
+ for(const url of ['/.env','/server/contact-server.cjs','/admin/index.html','/admin/editor.js','/content','/api/contact']){
   app.emit('request',{method:'GET',url},{writeHead(status){assert.equal(status,url==='/api/contact'?200:404)},end(body){if(url==='/api/contact')assert.equal(JSON.parse(body).ready,false)}});
  }
  console.log(new Set(refs).size+' public files passed. Project links, skills and private routes checked.');

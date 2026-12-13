@@ -1,0 +1,66 @@
+/* Reading progress sits on the frame, independent of the visited-area counter. */
+#explore-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  --green: #96df55;
+}
+#explore-hud[hidden], #explore-down[hidden] { display: none }
+#explore-xp {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+  background: #293127;
+  border-block: 1px solid #192319;
+}
+#explore-xp span {
+  display: block;
+  height: 100%;
+  width: var(--read, 0%);
+  background: linear-gradient(#ccfa83 35%, var(--green) 35% 78%, #569635 78%);
+}
+#explore-xp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right,transparent 0 calc(5% - 2px),#283623 calc(5% - 2px) 5%);
+}
+#explore-down, #explore-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid #1d291b;
+  background: #33462f;
+  box-shadow: inset 0 3px #62775b, 3px 3px #192418;
+  color: #fff7df;
+  min-height: 44px;
+  padding: 9px 15px;
+  font: 15px/1.25 var(--pixel-font);
+  cursor: pointer;
+  text-decoration: none;
+  pointer-events: auto;
+}
+#explore-down {
+  position: absolute;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  font-size: 13px;
+}
+#explore-down svg { color: var(--green); flex: none }
+#explore-footer { display: flex; justify-content: center; margin: 22px auto 6px }
+#explore-next { text-align: center; min-height: 48px }
+:is(#explore-down,#explore-next):hover { background: #455e3d }
+:is(#explore-down,#explore-next):focus-visible { outline: 3px solid #edae32; outline-offset: 4px }
+:is(#explore-down,#explore-next):active { translate: 2px 2px; box-shadow: none }
+@media (prefers-reduced-motion:no-preference) {
+  #explore-down svg { animation: pixel-drop 1.45s steps(4) infinite }
+  @keyframes pixel-drop { 0%,100% { transform: translateY(-3px) } 50% { transform: translateY(3px) } }
+}
+@media (max-width:767px), (max-height:500px) and (pointer:coarse) {
+  #explore-down { width: 44px; padding: 0; right: 12px }
+  #explore-down span { display: none }
+  #explore-next { font-size: 13px }
+  #explore-xp { height: 5px }
+}
