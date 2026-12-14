@@ -18,7 +18,7 @@ to{transform:scaleX(1)}
 }
 
 #map-return{display:block;background:#e6e6d3;color:#354331;padding:8px 16px;font-size:13px}
-body:has(#atlas:not([hidden])) [data-stitch-vh],body:has(#atlas:not([hidden])) #replay-arrival{display:none!important}
+body:has(#atlas:not([hidden])) [data-stitch-vh]{display:none!important}
 
 @media(max-width:540px){#map-field{width:100%}
 .pin{padding:10px 6px}

@@ -80,7 +80,6 @@ function paint(ms){
 function tick(now){if(!loading)return;paint(now);if(!pulling)frame=requestAnimationFrame(tick)}
 function play(){if(loading||still.matches)return;loading=true;pulling=false;introStart=undefined;loader.showModal();frame=requestAnimationFrame(tick)}
 loader.oncancel=e=>{e.preventDefault();finish()};still.addEventListener('change',()=>{if(still.matches)finish()});
-document.querySelector('#replay-arrival').onclick=play;
 
 
 const island=document.querySelector('#island-view'),banner=island.closest('figure');

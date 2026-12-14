@@ -27,9 +27,6 @@ body:has(#loader[open]){overflow:hidden}
 
 #loader:not([open]){display:none!important}
 #loadinfo{font-family:monospace;font-weight:bold}
-#replay-arrival{margin:12px;padding:8px 12px;border:1px solid currentColor;font:14px monospace}
-@media(prefers-reduced-motion:reduce){#replay-arrival{display:none}
-}
 
 .island-banner{display:grid;grid-template-columns:minmax(180px,.52fr) minmax(0,1fr);align-items:center;background:#d9dfc9;border:2px solid #414634;box-shadow:4px 4px #7e846f;margin:0 0 12px;overflow:hidden}
 .island-caption{padding:clamp(16px,3vw,42px);color:#273126}

@@ -40,7 +40,6 @@ body.camp-ready #map-field{bottom:calc(18px + env(safe-area-inset-bottom));width
 
 body.camp-ready #map-field .pin{min-height:44px;padding:8px 11px;font-size:12px}
 
-body.camp-ready #replay-arrival{display:none}
 
 #section-about .island-banner{display:grid;grid-template-columns:35% 65%;align-items:center}
 
