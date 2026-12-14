@@ -4,10 +4,44 @@ const $=id=>document.getElementById(id);
 let active=Object.keys(catalog)[0];const visited=new Set();
 const vault=$('section-projects');
 
-function setInspection(open){
+const mobileProjects=matchMedia('(max-width:767px),(max-height:500px) and (pointer:coarse)');
+const detailPanel=$('vault-detail');
+
+const closeDetails=document.createElement('button');
+closeDetails.type='button';
+closeDetails.textContent='↑ Back to project';
+closeDetails.id='vault-back';
+detailPanel.append(closeDetails);
+detailPanel.tabIndex=-1;
+detailPanel.setAttribute('aria-label','Project details');
+detailPanel.setAttribute('role','region');
+closeDetails.onclick=()=>setInspection(false,true);
+function showProjectArea(target){
+ const pane=vault.closest('[data-stitch-vh]');
+ const scroller=getComputedStyle(pane).position==='fixed'?pane:document.scrollingElement;
+ const header=pane.querySelector('header');
+ const edge=scroller===pane?pane.getBoundingClientRect().top+pane.clientTop:0;
+ const offset=getComputedStyle(header).position==='sticky'?header.offsetHeight:0;
+ scroller.scrollBy({top:target.getBoundingClientRect().top-edge-offset-12,
+  behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+let inspectionTimer;
+function setInspection(open,interactive=false){
+ clearTimeout(inspectionTimer);
  vault.classList.toggle('inspecting',open);$('vault-detail').hidden=!open;
  $('btn-inspect-blueprint').textContent=open?'Close details':'Explore project';
  $('btn-inspect-blueprint').setAttribute('aria-expanded',String(open));
+ if(interactive&&!vault.hidden){
+  const target=open?detailPanel:$('btn-inspect-blueprint');
+  const reveal=()=>{
+   if(vault.hidden||detailPanel.hidden===open)return;
+   target.focus({preventScroll:true});
+   showProjectArea(open?detailPanel:vault);
+  };
+  if(open&&(active==='ledger'||active==='brand')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   inspectionTimer=setTimeout(reveal,620);
+  }else reveal();
+ }
 }
 function selectProject(key){
  if(!Object.hasOwn(catalog,key)){
@@ -26,14 +60,19 @@ function selectProject(key){
  $('vault-flow').textContent=flow;$('vault-note').textContent=note;
  $('vault-source').hidden=!item.repo;
  $('vault-source').href='https://github.com/'+(item.repo.includes('/')?'':'itsCallisto/')+item.repo;
+ vault.dispatchEvent(new Event('projectchange'));
  const demo=$('vault-demo'),setting=window.portfolioDemos?.[key];demo.hidden=true;demo.removeAttribute('href');
  if(setting?.enabled===true){try{const u=new URL(setting.url);if(u.protocol==='https:'&&!u.username&&!u.password){demo.href=u.href;demo.hidden=false}}catch{}}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)vault.querySelector('.vault-copy').animate([{opacity:.2,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:260});
 }
-$('btn-inspect-blueprint').onclick=()=>setInspection(!vault.classList.contains('inspecting'));
+$('btn-inspect-blueprint').onclick=()=>setInspection(!vault.classList.contains('inspecting'),true);
 const keys=Object.keys(catalog);
 for(const id of ['vault-prev','vault-next'])$(id).disabled=keys.length<2;
-function cycle(step=1){if(keys.length<2)return;selectProject(keys[(keys.indexOf(active)+step+keys.length)%keys.length])}
+function cycle(step=1){
+ if(keys.length<2)return;
+ selectProject(keys[(keys.indexOf(active)+step+keys.length)%keys.length]);
+ if(mobileProjects.matches)showProjectArea(vault);
+}
 $('vault-prev').onclick=()=>cycle(-1);$('vault-next').onclick=()=>cycle();
 document.addEventListener('keydown',e=>{if(!vault.hidden&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey)cycle(e.key==='ArrowLeft'?-1:1)});
 // A single wheel gesture advances one exhibit. Let visitors scroll through expanded notes.

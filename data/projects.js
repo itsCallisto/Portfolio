@@ -9,11 +9,11 @@ const projectRows = [
       "MongoDB",
       "Mongoose"
     ],
-    "desc": "Banking backend for accounts, transactions, and ledger entries. Account lookups are scoped to the authenticated owner, and monetary amounts are stored in integer paise.",
+    "desc": "A banking API that records both sides of a transfer and checks stored balances against the ledger.",
     "repo": "bankingLedger",
     "category": "Backend engineering",
-    "flow": "Express routes → authentication middleware → account service → MongoDB",
-    "note": "The account service looks up each customer account by both its number and the authenticated owner. The schema stores amounts in whole paise so the application can use integer arithmetic.",
+    "flow": "Express API → authenticated request → transfer service → MongoDB ledger",
+    "note": "I store amounts as integer paise. A ₹125.50 transfer creates a debit of 12,550 paise on one account and an equal credit on the other. Account lookups also check the authenticated owner.\n\nIf a client retries a transfer with the same idempotency key, the API avoids recording it twice. Reconciliation subtracts debits from credits and flags any difference from the stored balance.\n\nIntegration tests cover matching ledger entries, duplicate requests, non-positive amounts and deliberately mismatched balances.",
     "model": "vault",
     "enabled": false,
     "url": ""
@@ -28,11 +28,11 @@ const projectRows = [
       "Streamlit",
       "SQLAlchemy"
     ],
-    "desc": "Collects Reddit mentions, extracts sentiment and topics with a language-model pipeline, and presents competitor comparisons in Streamlit.",
+    "desc": "A dashboard for comparing what people say about competing brands on Reddit, from recurring topics to changes in sentiment.",
     "repo": "BrandMonitoring",
     "category": "Data & analytics",
-    "flow": "Reddit mentions → language analysis → PostgreSQL → FastAPI → Streamlit",
-    "note": "The Python pipeline extracts topics, sentiment, and summaries. The dashboard uses an HTTP client to retrieve results from FastAPI so the presentation layer can evolve independently.",
+    "flow": "Reddit → Python analysis → FastAPI → PostgreSQL → Streamlit dashboard",
+    "note": "The collection layer finds Reddit mentions using PRAW or a configured Apify provider. A language model extracts sentiment, topics and summaries so a reader can compare brands without opening every thread.\n\nI separated the dashboard from the database. Streamlit uses HTTPX to send mentions and analysis updates to FastAPI and fetch results for the comparison view.\n\nFastAPI authenticates requests with JWTs. SQLAlchemy maps the records to PostgreSQL, and Alembic tracks schema changes across deployments.",
     "model": "radar",
     "enabled": false,
     "url": ""

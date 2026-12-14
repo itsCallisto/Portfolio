@@ -36,3 +36,31 @@
 #vault-type{display:none}
 }
 
+
+/* Keep the WebGL drawing buffer inside the button at high pixel densities. */
+#section-projects #vault-model { min-width:0; overflow:hidden; padding:0 }
+#vault-model canvas { display:block; width:100%; height:100% }
+#section-projects .vault-copy, #vault-detail { min-width:0; overflow-wrap:anywhere }
+#vault-detail { border-top:1px solid #ffffff38; padding-top:4px; padding-right:clamp(18px,6vw,70px) }
+#vault-detail:focus { outline:none }
+#vault-note { white-space:pre-line; max-width:72ch }
+#vault-flow { max-width:72ch; border-left:3px solid var(--accent); padding-left:14px }
+#vault-back { min-height:44px; margin-top:14px; color:var(--accent); font:bold 14px monospace }
+#section-projects button:focus-visible, #section-projects a:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+
+@media(max-width:767px),(max-height:500px) and (pointer:coarse){
+ #section-projects:not([hidden]) { display:flex; flex-direction:column; min-width:0; max-width:100%; flex-shrink:0 }
+ #section-projects .vault-nav { order:-1; border:0; border-bottom:1px solid #ffffff38; padding:2px 8px; gap:4px; flex-wrap:nowrap }
+ #section-projects .vault-nav button { min-height:44px; font-size:14px }
+ #section-projects #vault-type { display:none }
+ #section-projects .vault-stage { grid-template-columns:minmax(0,1fr); background:radial-gradient(ellipse at 50% 18%,var(--glow),transparent 52%) }
+ #section-projects #vault-model { grid-row:1; height:clamp(160px,27dvh,260px) }
+ #section-projects .vault-copy { padding:6px 16px 18px }
+ #section-projects .vault-copy h1 { font-size:clamp(21px,6vw,31px); line-height:1.15; overflow-wrap:anywhere; text-wrap:balance }
+ #section-projects #vault-summary,#section-projects #vault-detail p { line-height:1.52 }
+ #section-projects #vault-tools { margin:10px 0 14px; font-size:14px }
+ #section-projects .vault-links { gap:10px; padding-right:36px }
+ #section-projects .vault-links button { min-height:46px; padding:10px 12px; font-size:14px }
+ #section-projects .vault-links a { min-height:44px; padding:0 4px }
+ #section-projects #vault-detail { padding:0 16px 16px }
+}

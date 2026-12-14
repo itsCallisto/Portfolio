@@ -2,7 +2,10 @@
 const profileMarkup = `
   <article class="tile biography">
     <h1>Hey, I’m Ashutosh.</h1>
-    <p>I’m a computer science student in Kerala. I build backend APIs with Node.js and use Python to turn data into something people can explore.</p>
+    <p><strong>Software Developer</strong></p>
+    <p>I’m a Computer Science undergraduate based in Kerala, India. I enjoy solving complex problems, building meaningful software and understanding how systems work together. My interests span software engineering, system design and applied AI.</p>
+    <p><span aria-hidden="true" style="color:#347435">■</span> Open to software engineering internships and graduate roles.</p>
+    <p><span aria-hidden="true">🏆</span> <strong>2× NASA Space Apps Global Nominee</strong></p>
     <details>
       <summary><span class="short-label">Read my full bio</span><span class="long-label">Show short bio</span></summary>
       <p>I like working on the decisions behind a simple screen. In Banking Ledger, that meant deciding how to store money and how to make sure an account belongs to the person requesting it.</p>
@@ -14,11 +17,23 @@ const profileMarkup = `
     <h2>Character profile</h2>
     <dl>
       <dt>Player</dt><dd>Ashutosh Singh</dd>
-      <dt>Handle</dt><dd>itsCallisto</dd>
-      <dt>Class</dt><dd>Backend developer</dd>
+      <dt>Handle</dt><dd>@itsCallisto</dd>
+      <dt>Class</dt><dd>Software Developer</dd>
       <dt>Base</dt><dd>Kerala, India</dd>
       <dt>Degree</dt><dd>B.Tech in Computer Science and Engineering</dd>
+      <dt>College</dt><dd>College of Engineering Attingal</dd>
+      <dt>Graduation</dt><dd>2027 (expected)</dd>
     </dl>
+    <div class="profile-gear">
+      <h3>Specializations</h3>
+      <div class="profile-tags" role="group" aria-label="Specializations"></div>
+      <div id="specialty-info" aria-live="polite" hidden></div>
+      <div class="equipped">
+        <h3>Equipped technologies</h3>
+        <div class="gear-slots" role="group" aria-label="Equipped technologies"></div>
+        <div class="gear-info" aria-live="polite"></div>
+      </div>
+    </div>
   </article>
   <article class="tile">
     <h2>Currently</h2>
@@ -39,3 +54,11 @@ const profileMarkup = `
     </div>
   </article>
 `;
+
+// Character profile. Project IDs match data/projects.js.
+const specialties = [
+  ['Software Engineering', 'I build APIs and interfaces together, then test how they handle failures such as a repeated transfer or a failed login.', ['ledger','brand']],
+  ['System Design', 'I designed the ledger so a transfer updates both accounts together. Reconciliation checks the balances against the recorded entries.', ['ledger']],
+  ['Applied AI', 'I use language models to classify Reddit posts by sentiment, topic and urgency, then compare patterns across brands.', ['brand']]
+];
+const equippedIcons = ['javascript','nodedotjs','mongodb','python','postgresql','git'];

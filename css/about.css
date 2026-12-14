@@ -45,3 +45,32 @@
 #section-about .journey time{display:block}
 }
 
+
+/* About: size the equipment row to the card, including narrow desktop columns. */
+#section-about .character-sheet dl{grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+#section-about .profile-gear{border-top:1px solid #c4bda6;margin-top:15px;padding-top:12px}
+#section-about .profile-gear h3{font:16px/1.3 var(--pixel-font);color:var(--about-title);margin:0 0 8px}
+.profile-tags,.profile-studies{display:flex;flex-wrap:wrap;gap:5px 8px}
+.profile-gear button{cursor:pointer;overflow-wrap:anywhere;min-height:44px}
+.profile-tags button{padding:6px 9px;font:600 13px/1.35 Arial,sans-serif;background:#e0e6cf;color:#354d33;border:1px solid #a3b094}
+.profile-tags button::after{content:" +";font-family:monospace}
+.profile-tags button[aria-expanded=true]{background:#354337;color:#fff7da}
+.profile-tags button[aria-expanded=true]::after{content:" −"}
+.profile-gear :focus-visible{outline:3px solid #875921;outline-offset:2px}
+#specialty-info,.gear-info{font:14px/1.5 Arial,sans-serif;margin-top:10px;overflow-wrap:anywhere}
+#specialty-info{border-left:3px solid #62774d;padding:6px 10px 0;background:#e8ead9}
+.profile-studies button{font:600 14px/1.35 Arial,sans-serif;color:#354d33;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.equipped{margin-top:14px}
+.gear-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gear-slots button{display:grid;justify-items:center;align-content:center;gap:5px;padding:7px 2px;background:#354337;color:#fff9e8;font:600 12px/1.25 Arial,sans-serif;border:2px solid #242e25;box-shadow:inset 2px 2px #17271c,inset -2px -2px #657358}
+.gear-slots img{width:23px;height:23px;object-fit:contain}
+.gear-slots button[aria-pressed=true]{background:#213329;border-color:#896328;box-shadow:inset 0 0 0 2px #f2ce7a;color:#ffe59a}
+@media(hover:hover){.profile-gear button:hover{outline:2px solid #896328;outline-offset:1px}}
+@media(max-width:767px),(pointer:coarse){
+ #section-about .character-sheet dl{gap:7px 10px}
+ .gear-slots{gap:4px}
+}
+@media(max-width:350px){
+ #section-about .character-sheet dl{grid-template-columns:1fr;gap:0}
+ #section-about .character-sheet dt:not(:first-child){margin-top:6px}
+}
